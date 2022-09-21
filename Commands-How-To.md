@@ -21,6 +21,12 @@ This project does not automatically parse and verify unknown FlatBuffer binaries
 ### Type Codes
 Generally, typecodes are interpreted as either C#-syntax typecode (ex: object[], int, byte, float) or signed-bitwidth-shorthand (ex: u32, s8). For recognized aliases, check GetTypeCode within the program's source code.
 
+### Node Types
+Navigation within the FlatBuffer binary object's tree has two types of nodes: Array and Object. 
+* Arrays have a defined count of entries (objects or primitive structs).
+* Objects have fields that can be inline primitive structs, or child objects.
+* Union-Objects are boxed objects that contain a variable type child, with the shape: Field0-byte(boxed type),Field1-object/struct(Content).
+
 ## Any
 ```
 open	opens a new flatbuffer file. if one is already open, use "quit" first
