@@ -1,5 +1,5 @@
 # Introduction
-FlatCrawler is a command line tool to assist in reverse engineering a binary FlatBuffer's undocumented/incomplete schema. 
+FlatCrawler is a command line tool to assist in reverse engineering a binary FlatBuffer's undocumented/incomplete schema. FlatBuffer files can be navigated as if they were a Folder Hierarchy, with folders being array/object nodes, and individual children nodes being fields/entries within the parent node.
 
 Notable commands:
 * root
@@ -43,6 +43,7 @@ up	navigates up one level of the hierarchy tree to the parent node
 rf	reads the object or field at the specified index
 	- inputs: entry/field index (int)
 	- NOTE: if the entry/field is not yet interpreted, specify the type as the second argument (as described below).
+	- NOTE: by default, all rf commands will (if successfully interpreted) call the "tree" command to print out the current hierarchy.
 ```
 ## ArrayNode
 ```
