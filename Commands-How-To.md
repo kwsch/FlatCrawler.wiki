@@ -9,6 +9,8 @@ Notable commands:
 * oofd
 * hex {offset}
 * fewfs {index}
+* n {index}
+* t {index}
 
 By using the above commands, you should be able to figure out the majority of a FlatBuffer structure. Try interpreting fields as different types, and bounce around until the field data makes sense. If the goal is to completely document the structure, you may need to use the advanced commands (or even write your own code) to dig around and find objects that have non-default data at uncommon field indexes. For example, an array of 1000 objects may only have a couple with field 5 set, and not all objects will have 49 fields, usually 40 or so. But there may be one oddball hidden at index 922 that has a field at index 48, and you want to get a complete deserialization!
 
@@ -41,6 +43,12 @@ hex	dumps some hex at the requested raw hexadecimal offset within the opened fla
 	- alias: h
 dump	exports all commands entered since startup to a file next to the startup assembly (lines.txt)
 load	imports and executes all commands entered from a previous session that was dumped (lines.txt)
+n	change the node name. By default the node name will display as '???'
+	- inputs: optional field index (int/hex); name (string)
+	- outputs: the updated tree
+t	change the object's type name. by default the node name will display as 'Object'. (only works on nodes of type Object or Object[])
+	- inputs: optional field index (int/hex); type name (string)
+	- outputs: the updated tree
 ```
 ## Navigation
 ```
