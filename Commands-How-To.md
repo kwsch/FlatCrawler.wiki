@@ -11,6 +11,7 @@ Notable commands:
 * fewfs {index}
 * n {index}
 * t {index}
+* analyze
 
 By using the above commands, you should be able to figure out the majority of a FlatBuffer structure. Try interpreting fields as different types, and bounce around until the field data makes sense. If the goal is to completely document the structure, you may need to use the advanced commands (or even write your own code) to dig around and find objects that have non-default data at uncommon field indexes. For example, an array of 1000 objects may only have a couple with field 5 set, and not all objects will have 49 fields, usually 40 or so. But there may be one oddball hidden at index 922 that has a field at index 48, and you want to get a complete deserialization!
 
@@ -32,8 +33,11 @@ Navigation within the FlatBuffer binary object's tree has two types of nodes: Ar
 ## Any
 ```
 open	opens a new flatbuffer file. if one is already open, use "quit" first
-	- inputs: absolute path on user's machine, with quotes to start & end the path.
+	- inputs: file absolute path on user's machine, with quotes to start & end the path.
 quit	resets back to the startup state, ready to open a new file
+rip	iterates through all files (and subfolder files) from the input folder and exports the potential schema analysis.
+	- inputs: directory absolute path on user's machine, with quotes to start & end the path.
+analyze	performs analysis on the current node and prints all node types possible including any child schema.
 path	prints the current flatbuffer file path
 clear	clears the console window output
 print	prints the current node's info (vtable, etc)
